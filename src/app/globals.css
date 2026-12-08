@@ -1,26 +1,183 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #f3f4f1;
+  --ink: #141816;
+  --ink-soft: #5c6560;
+  --line: #e3e5e0;
+  --teal: #0e6b56;
+  --teal-deep: #08483a;
+  --card: #ffffff;
+  --ok: #0d6a3c;
+  --ok-bg: #e7f6ee;
+  --warn: #8a4f00;
+  --warn-bg: #fff1d6;
+  --bad: #8d2b24;
+  --bad-bg: #fde8e4;
+  --track: #e1e4df;
+  color-scheme: light;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-teal: var(--teal);
+  --color-teal-deep: var(--teal-deep);
+  --color-card: var(--card);
+  --color-ok: var(--ok);
+  --color-ok-bg: var(--ok-bg);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --color-bad: var(--bad);
+  --color-bad-bg: var(--bad-bg);
+  --color-track: var(--track);
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", "Segoe UI", sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #d5efe6;
+  color: var(--teal-deep);
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(root) {
+  animation-duration: 1ms;
+  opacity: 0;
+}
+
+::view-transition-new(root) {
+  animation: 160ms ease-out both fade;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.rise {
+  animation: rise 640ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.term {
+  position: relative;
+}
+
+.term-mark {
+  position: relative;
+  display: inline-grid;
+  width: 0;
+  height: 1em;
+  margin-left: 0.15rem;
+  place-items: center;
+  overflow: visible;
+  border-radius: 999px;
+  color: var(--teal);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  opacity: 0;
+  outline: none;
+  vertical-align: 1px;
+}
+
+.term:hover .term-mark,
+.term:focus-within .term-mark {
+  width: 0.95rem;
+  height: 0.95rem;
+  background: #e7f6ee;
+  opacity: 1;
+}
+
+.term-pop {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  z-index: 40;
+  display: none;
+  width: max-content;
+  max-width: 16rem;
+  translate: -50% 0;
+  border-radius: 1rem;
+  background: white;
+  padding: 0.55rem 0.7rem;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 24px rgb(20 24 22 / 12%);
+}
+
+.term:hover .term-pop,
+.term:focus-within .term-pop {
+  display: block;
+}
+
+.fold > summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
 }
